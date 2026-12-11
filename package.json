@@ -1,0 +1,15 @@
+{
+  "name": "cardroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multiplayer games with friends: Declare, Kachuful, Kaadi Tiri and Pen Fight, with Google sign-in and saved scores.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

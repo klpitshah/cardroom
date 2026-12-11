@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars for `npm run dev` on your own computer. .dev.vars is never committed
+# or deployed. On the live site, secrets are set with `npx wrangler secret put NAME` instead.
+
+# Turns on the test sign-in (no Google account needed), on your own computer only.
+DEV_LOGIN=1
+
+# Admin page on your own computer: test account usernames, separated by commas.
+ADMINS=asha_k
+# Admin by email on your own computer: made-up addresses for the test sign-in.
+ADMIN_EMAILS=admin@example.test

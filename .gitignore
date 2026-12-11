@@ -1,0 +1,22 @@
+# Installed packages
+node_modules/
+
+# Wrangler's local state: the dev server's databases (test accounts, rooms)
+.wrangler/
+
+# Local settings and secrets (copy .dev.vars.example to .dev.vars)
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# This computer's editor and Claude settings
+.claude/
+.vscode/
+.idea/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

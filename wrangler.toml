@@ -1,0 +1,40 @@
+name = "cardroom"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# The site's pages, styles and browser code.
+[assets]
+directory = "./public"
+
+# One Durable Object per room.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# SQLite storage is what the free plan supports.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# Everyone's sign-ins and saved games, in one Durable Object.
+[[durable_objects.bindings]]
+name = "ACCOUNTS"
+class_name = "Accounts"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Accounts"]
+
+# A room closes (and is deleted) after this many minutes with nothing happening: no moves, joins
+# or settings changes, and fewer than two people talking in voice chat. This happens even if
+# someone left the page open.
+[vars]
+ROOM_IDLE_MINUTES = "30"
+# Sign in with Google: the OAuth client id from Google Cloud Console (it is public, not a secret).
+# Everyone signs in with Google to play, so the site needs this. Until it is set, only the test
+# sign-in on your own computer works (DEV_LOGIN=1 in .dev.vars).
+GOOGLE_CLIENT_ID = "726464830602-5spdkj90b573uqokkgb6mj0ianhqhc0q.apps.googleusercontent.com"
+# Who can open the admin page (Admin on the home page, or ?page=admin): the Google accounts in
+# ADMIN_EMAILS, a secret set with `npx wrangler secret put ADMIN_EMAILS` (see the README), and any
+# Cardroom usernames here, separated by commas. Upper/lower case doesn't matter.
+ADMINS = ""
